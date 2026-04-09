@@ -1,0 +1,108 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<!-- 
+    OFFER A RIDE PAGE
+    Allows a logged-in user to create a new ride offer.
+    Uses a two-column layout for a clean, modern structure.
+-->
+
+<h2>Offer a Ride</h2>
+
+{% if error %}
+    <div class="error">{{ error }}</div>
+{% endif %}
+
+<form method="post" class="form-two-column">
+
+    <!-- LEFT COLUMN -->
+    <div class="form-column">
+
+        <div class="form-group">
+            <label for="from_location">From Location</label>
+            <input 
+                type="text" 
+                id="from_location" 
+                name="from_location" 
+                required 
+                placeholder="e.g., Melbourne CBD"
+            >
+        </div>
+
+        <div class="form-group">
+            <label for="departure_date">Departure Date</label>
+            <input 
+                type="date" 
+                id="departure_date" 
+                name="departure_date" 
+                required
+            >
+        </div>
+
+        <div class="form-group">
+            <label for="departure_time">Departure Time</label>
+            <input 
+                type="time" 
+                id="departure_time" 
+                name="departure_time" 
+                required
+            >
+        </div>
+
+    </div>
+
+    <!-- RIGHT COLUMN -->
+    <div class="form-column">
+
+        <div class="form-group">
+            <label for="return_time">Return Time (Optional)</label>
+            <input 
+                type="time" 
+                id="return_time" 
+                name="return_time"
+            >
+        </div>
+
+        <div class="form-group">
+            <label for="seats_available">Seats Available</label>
+            <input 
+                type="number" 
+                id="seats_available" 
+                name="seats_available" 
+                min="1" 
+                max="8" 
+                required
+            >
+        </div>
+
+        <div class="form-group">
+            <label for="cost_per_student">Cost per Student ($)</label>
+            <input 
+                type="number" 
+                step="0.01" 
+                id="cost_per_student" 
+                name="cost_per_student" 
+                required
+            >
+        </div>
+
+        <div class="form-group">
+            <label for="car_type">Car Type</label>
+            <select id="car_type" name="car_type">
+                <option value="petrol">Petrol</option>
+                <option value="ev">Electric (EV)</option>
+            </select>
+        </div>
+
+    </div>
+
+    <!-- ACTION BUTTONS -->
+    <div class="form-actions">
+        <button type="submit" class="btn">Post Offer</button>
+        <a href="/board" class="btn btn-danger">Cancel</a>
+    </div>
+
+</form>
+
+{% endblock %}

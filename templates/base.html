@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>{{ title if title else "MP Rideshare" }}</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+</head>
+
+<body>
+
+    <!-- Header -->
+    <header class="header">
+        <div class="header-left">
+            <h1 class="app-title">MP Rideshare</h1>
+        </div>
+        <div class="header-right">
+            {% if user %}
+                <span class="user-email">{{ user.email }}</span>
+                <a href="/logout" class="nav-btn">Logout</a>
+            {% endif %}
+        </div>
+    </header>
+
+    <!-- Navigation -->
+    {% if user %}
+    <nav class="nav">
+        <a href="/" class="nav-link">Home</a>
+        <a href="/board" class="nav-link">Ride Board</a>
+        <a href="/offer" class="nav-link">Offer a Ride</a>
+        <a href="/need" class="nav-link">Need a Ride</a>
+        <a href="/my_rides" class="nav-link">My Rides</a>
+    </nav>
+    {% endif %}
+
+    <!-- Main Content -->
+    <main class="content">
+        {% block content %}{% endblock %}
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <p>© 2026 MP Rideshare — Melbourne Polytechnic</p>
+    </footer>
+
+</body>
+</html>

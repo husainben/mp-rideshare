@@ -1,0 +1,156 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<!-- 
+    MY RIDES PAGE
+    Uses a tab layout to separate:
+      - My Offers
+      - Requests Received
+      - My Requests
+-->
+
+<h2>My Rides</h2>
+<p>Welcome, <strong>{{ user.email }}</strong></p>
+
+<!-- TAB BUTTONS -->
+<div class="tabs">
+    <button class="tab-btn active" onclick="openTab(event, 'offers')">My Offers</button>
+    <button class="tab-btn" onclick="openTab(event, 'received')">Requests Received</button>
+    <button class="tab-btn" onclick="openTab(event, 'requests')">My Requests</button>
+</div>
+
+<!-- TAB: MY OFFERS -->
+<div id="offers" class="tab-content active">
+
+    <h3>Your Ride Offers</h3>
+
+    {% if my_offers %}
+        {% for offer in my_offers %}
+        <div class="offer-block">
+
+            <h3>{{ offer.from_location }} → {{ offer.to_location }}</h3>
+
+            <p>
+                <strong>Departure:</strong> {{ offer.departure_date }} at {{ offer.departure_time }}<br>
+                <strong>Seats Available:</strong> {{ offer.seats_available }}<br>
+                <strong>Cost:</strong> ${{ offer.cost_per_student }}<br>
+                <strong>Car Type:</strong> {{ offer.car_type.upper() }}
+            </p>
+
+            <form method="post" action="/cancel_offer/{{ offer.offer_id }}">
+                <button class="btn btn-danger">Cancel Offer</button>
+            </form>
+
+        </div>
+        {% endfor %}
+    {% else %}
+        <p>You haven't offered any rides yet.</p>
+        <a href="/offer" class="btn">Offer a Ride</a>
+    {% endif %}
+
+</div>
+
+<!-- TAB: REQUESTS RECEIVED -->
+<div id="received" class="tab-content">
+
+    <h3>Requests Received</h3>
+
+    {% if received_requests %}
+        {% for item in received_requests %}
+        <div class="offer-block">
+
+            <h3>Request from {{ item.rider.email if item.rider else item.request.rider_email }}</h3>
+
+            <p>
+                <strong>Pickup:</strong> {{ item.request.pickup_location }}<br>
+                <strong>Coordinates:</strong> ({{ item.request.pickup_lat }}, {{ item.request.pickup_lng }})<br>
+
+                <strong>Status:</strong>
+                <span class="status status-{{ item.request.status }}">
+                    {{ item.request.status.upper() }}
+                </span><br>
+
+                <strong>Ride:</strong>
+                {{ item.offer.from_location }} → {{ item.offer.to_location }}
+                on {{ item.offer.departure_date }}
+            </p>
+
+            {% if item.request.status == 'pending' %}
+                <form method="post" action="/update_request_status/{{ item.request.request_id }}" style="display:inline;">
+                    <input type="hidden" name="status_action" value="accepted">
+                    <button class="btn">Accept</button>
+                </form>
+
+                <form method="post" action="/update_request_status/{{ item.request.request_id }}" style="display:inline;">
+                    <input type="hidden" name="status_action" value="cancelled">
+                    <button class="btn btn-danger">Reject</button>
+                </form>
+
+            {% elif item.request.status == 'accepted' %}
+                <form method="post" action="/update_request_status/{{ item.request.request_id }}">
+                    <input type="hidden" name="status_action" value="completed">
+                    <button class="btn">Mark Completed</button>
+                </form>
+            {% endif %}
+
+        </div>
+        {% endfor %}
+    {% else %}
+        <p>No requests received yet.</p>
+    {% endif %}
+
+</div>
+
+<!-- TAB: MY REQUESTS -->
+<div id="requests" class="tab-content">
+
+    <h3>My Ride Requests</h3>
+
+    {% if my_requests %}
+        {% for item in my_requests %}
+        <div class="offer-block">
+
+            <h3>Ride Request</h3>
+
+            <p>
+                <strong>Ride:</strong>
+                {{ item.offer.from_location }} → {{ item.offer.to_location }}
+                on {{ item.offer.departure_date }}<br>
+
+                <strong>Pickup:</strong> {{ item.request.pickup_location }}<br>
+
+                <strong>Status:</strong>
+                <span class="status status-{{ item.request.status }}">
+                    {{ item.request.status.upper() }}
+                </span>
+            </p>
+
+            <form method="post" action="/cancel_request/{{ item.request.request_id }}">
+                <button class="btn btn-danger">Cancel Request</button>
+            </form>
+
+        </div>
+        {% endfor %}
+    {% else %}
+        <p>You have not requested any rides yet.</p>
+        <a href="/need" class="btn">Request a Ride</a>
+    {% endif %}
+
+</div>
+
+<!-- TAB SWITCHING SCRIPT -->
+<script>
+function openTab(evt, tabName) {
+    const contents = document.getElementsByClassName("tab-content");
+    for (let c of contents) c.classList.remove("active");
+
+    const buttons = document.getElementsByClassName("tab-btn");
+    for (let b of buttons) b.classList.remove("active");
+
+    document.getElementById(tabName).classList.add("active");
+    evt.currentTarget.classList.add("active");
+}
+</script>
+
+{% endblock %}

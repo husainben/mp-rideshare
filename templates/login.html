@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<!-- 
+    LOGIN PAGE
+    This page allows users to enter their Melbourne Polytechnic email.
+    It does NOT show the navigation bar because base.html only shows it
+    when a user is logged in.
+-->
+
+<h2>Login</h2>
+
+<!-- 
+    If an error message is passed from main.py (e.g., invalid email),
+    display it here using the .error class from style.css.
+-->
+{% if error %}
+    <div class="error">{{ error }}</div>
+{% endif %}
+
+<!-- 
+    The login form posts to /login (POST route in main.py).
+    Only one field is required: the user's email.
+-->
+<form method="post">
+
+    <div class="form-group">
+        <label for="email">Melbourne Polytechnic Email</label>
+        <input 
+            type="email" 
+            id="email" 
+            name="email" 
+            required 
+            placeholder="s1234567@student.mp.edu.au"
+        >
+    </div>
+
+    <!-- Submit button styled using .btn -->
+    <button type="submit" class="btn">Login</button>
+
+</form>
+
+{% endblock %}

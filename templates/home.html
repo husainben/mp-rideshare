@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<!-- 
+    HOME PAGE
+    This page is the public landing page for MP Rideshare.
+    It displays a branded banner and simple navigation options.
+-->
+
+<!-- MP‑BRANDED LANDING BANNER -->
+<div class="home-banner">
+    <h2>MP Rideshare</h2>
+    <p>Connecting Melbourne Polytechnic students and staff through sustainable travel</p>
+</div>
+
+<!-- 
+    If the user is logged in, show personalised options.
+    If not logged in, show a simple login button.
+-->
+{% if user %}
+
+    <p class="lead-text">
+        Welcome back, <strong>{{ user.email }}</strong>
+    </p>
+
+    <!-- Main actions for logged-in users -->
+    <a href="/board" class="btn">View Ride Board</a>
+    <a href="/my_rides" class="btn">My Rides</a>
+
+{% else %}
+
+    <p class="lead-text">
+        Carpooling made simple, safe, and sustainable.
+    </p>
+
+    <!-- Login button for guests -->
+    <a href="/login" class="btn">Login</a>
+
+{% endif %}
+
+{% endblock %}

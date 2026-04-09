@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<!-- 
+    TERMS & CONDITIONS PAGE
+    Full-page readable version (no scroll box).
+-->
+
+<h2>Terms & Conditions (Version {{ version }})</h2>
+
+{% if error %}
+    <div class="error">{{ error }}</div>
+{% endif %}
+
+<section class="card">
+    <h3>MP Rideshare Terms of Service</h3>
+
+    <p>
+        By using MP Rideshare, you agree to follow all Melbourne Polytechnic
+        policies and behave respectfully toward other students and staff.
+    </p>
+
+    <h4>Your Responsibilities</h4>
+    <ul>
+        <li>Provide accurate and truthful information.</li>
+        <li>Communicate clearly with other users.</li>
+        <li>Respect privacy and safety.</li>
+        <li>Use the service only for non-commercial carpooling.</li>
+    </ul>
+
+    <h4>Driver Requirements</h4>
+    <ul>
+        <li>Hold a valid driver’s licence.</li>
+        <li>Ensure your vehicle is roadworthy and insured.</li>
+        <li>Follow all road rules.</li>
+    </ul>
+
+    <h4>Liability</h4>
+    <p>
+        MP Rideshare is a student-led initiative and does not assume responsibility
+        for accidents, incidents, or disputes. All participants ride at their own risk.
+    </p>
+</section>
+
+<form method="post">
+    <label>
+        <input type="checkbox" name="accept" value="yes" required>
+        I accept the Terms & Conditions
+    </label>
+
+    <br><br>
+
+    <button type="submit" class="btn">Accept</button>
+</form>
+
+{% endblock %}

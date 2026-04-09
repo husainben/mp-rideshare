@@ -1,0 +1,92 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<!-- 
+    NEED A RIDE PAGE
+    Allows a user to request a ride from available offers.
+    Uses a two-column layout for consistency with Offer Ride.
+-->
+
+<h2>Request a Ride</h2>
+
+{% if error %}
+    <div class="error">{{ error }}</div>
+{% endif %}
+
+<div class="card">
+    <strong>Tip:</strong> Select a ride and enter your pickup location.
+</div>
+
+<form method="post" class="form-two-column">
+
+    <!-- LEFT COLUMN -->
+    <div class="form-column">
+
+        <div class="form-group">
+            <label for="offer_id">Select Ride</label>
+            <select id="offer_id" name="offer_id" required>
+                <option value="">-- Choose a ride --</option>
+
+                {% for offer in offers %}
+                <option value="{{ offer.offer_id }}">
+                    {{ offer.from_location }} → {{ offer.to_location }}
+                    — {{ offer.departure_date }} at {{ offer.departure_time }}
+                    — {{ offer.seats_available }} seats
+                    — ${{ offer.cost_per_student }}
+                </option>
+                {% endfor %}
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label for="pickup_location">Pickup Location</label>
+            <input 
+                type="text" 
+                id="pickup_location" 
+                name="pickup_location" 
+                required 
+                placeholder="Enter your pickup address"
+            >
+        </div>
+
+    </div>
+
+    <!-- RIGHT COLUMN -->
+    <div class="form-column">
+
+        <div class="form-group">
+            <label for="pickup_lat">Latitude</label>
+            <input 
+                type="number" 
+                step="any" 
+                id="pickup_lat" 
+                name="pickup_lat" 
+                required 
+                placeholder="-37.8136"
+            >
+        </div>
+
+        <div class="form-group">
+            <label for="pickup_lng">Longitude</label>
+            <input 
+                type="number" 
+                step="any" 
+                id="pickup_lng" 
+                name="pickup_lng" 
+                required 
+                placeholder="144.9631"
+            >
+        </div>
+
+    </div>
+
+    <!-- ACTION BUTTONS -->
+    <div class="form-actions">
+        <button type="submit" class="btn">Request Ride</button>
+        <a href="/board" class="btn btn-danger">Cancel</a>
+    </div>
+
+</form>
+
+{% endblock %}

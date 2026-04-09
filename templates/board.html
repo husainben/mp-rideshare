@@ -1,0 +1,78 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<!-- 
+    RIDE BOARD PAGE
+    Displays all active ride offers in a clean, modern layout.
+    Uses soft background blocks and sustainability badges.
+-->
+
+<h2>Ride Board</h2>
+
+<p>Welcome, <strong>{{ user.email }}</strong></p>
+
+<!-- STATISTICS BLOCK -->
+<div class="card">
+    <h3>Statistics</h3>
+    <p>Total Active Offers: <strong>{{ total_offers }}</strong></p>
+    <p>EV Offers: <strong>{{ ev_offers }}</strong></p>
+</div>
+
+<!-- AVAILABLE RIDES -->
+<h3>Available Rides</h3>
+
+{% if offers %}
+
+    {% for offer in offers %}
+    <div class="offer-block">
+
+        <!-- Ride title -->
+        <h3 class="offer-title">
+            {{ offer.from_location }} → {{ offer.to_location }}
+        </h3>
+
+        <!-- Ride details -->
+        <p>
+            <strong>Departure:</strong> 
+            {{ offer.departure_date }} at {{ offer.departure_time }}<br>
+
+            <strong>Seats Available:</strong> {{ offer.seats_available }}<br>
+
+            <strong>Cost per Student:</strong> ${{ offer.cost_per_student }}<br>
+
+            <strong>Car Type:</strong>
+            {% if offer.car_type == "ev" %}
+                <span class="badge badge-ev">EV</span>
+            {% else %}
+                <span class="badge badge-petrol">PETROL</span>
+            {% endif %}
+
+            {% if offer.return_time %}
+                <br><strong>Return Time:</strong> {{ offer.return_time }}
+            {% endif %}
+        </p>
+
+        <!-- Sustainability Metrics -->
+        <div class="sustainability-box">
+            {% if offer.car_type == "ev" %}
+                <strong>Low Emissions Ride</strong><br>
+                Estimated CO₂ Saved: ~1.2 kg per passenger
+            {% else %}
+                <strong>Standard Emissions Ride</strong><br>
+                Estimated CO₂: ~1.8 kg per passenger
+            {% endif %}
+        </div>
+
+    </div>
+    {% endfor %}
+
+{% else %}
+
+    <!-- If no rides exist -->
+    <p>No active rides available.</p>
+    <a href="/offer" class="btn">Offer a Ride</a>
+
+{% endif %}
+
+{% endblock %}
